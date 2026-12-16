@@ -2,6 +2,8 @@
 
 Sitio web oficial de **ProDev Systems**, empresa de desarrollo de software a medida, landing pages, automatización y APIs, aplicaciones móviles, tiendas online y soporte técnico continuo.
 
+🌐 **Sitio en vivo:** [https://prodevsystems.netlify.app/](https://prodevsystems.netlify.app/)
+
 Diseñado como sitio estático de alto rendimiento, listo para desplegarse en **Netlify** en cuestión de segundos sin pasos de compilación.
 
 ## Estructura del proyecto
@@ -10,6 +12,8 @@ Diseñado como sitio estático de alto rendimiento, listo para desplegarse en **
 ├── index.html          # Página principal corporativa
 ├── 404.html            # Página de error personalizada (detectada automáticamente por Netlify)
 ├── netlify.toml        # Configuración de despliegue, caché y cabeceras de seguridad
+├── robots.txt          # Reglas de rastreo para buscadores
+├── sitemap.xml         # Mapa del sitio para SEO
 ├── .gitignore          # Excluye imágenes originales pesadas y PDF privados
 └── assets/
     ├── css/styles.css  # Sistema de diseño (modo oscuro / modo claro)
@@ -41,4 +45,4 @@ git push -u origin main
 1. Crea una carpeta temporal solo con `index.html`, `404.html`, `netlify.toml` y la carpeta `assets/` (sin incluir `images/` ni `Profile.pdf`).
 2. Arrástrala directamente a [app.netlify.com/drop](https://app.netlify.com/drop) y tu sitio quedará en línea al instante.
 
-> **Sugerencia para redes sociales:** una vez tengas tu URL final (ej. `https://prodevsystems.netlify.app`), puedes colocar la URL completa en `og:image` y `twitter:image` dentro de `index.html` (`https://prodevsystems.netlify.app/assets/img/banner-dark.jpg`) para que WhatsApp y LinkedIn muestren la portada al compartir el enlace.
+> Las etiquetas Open Graph (`og:image`, `twitter:image`), `robots.txt` y `sitemap.xml` ya están configuradas para `https://prodevsystems.netlify.app/`.
