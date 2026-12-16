@@ -271,9 +271,12 @@
       if (data && serviceSelect) {
         serviceSelect.value = data.selectValue;
       }
-      const contactSection = document.getElementById('contacto');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+      const contactTarget =
+        window.innerWidth <= 780
+          ? document.getElementById('contactForm')
+          : document.getElementById('contacto');
+      if (contactTarget) {
+        contactTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       const nameInput = document.getElementById('clientName');
       if (nameInput) {
@@ -437,6 +440,22 @@
     );
     sections.forEach(function (sec) {
       navObserver.observe(sec);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Mobile Contact Scroll Target (land directly on the contact channels card)
+     -------------------------------------------------------------------------- */
+  const contactCard = document.getElementById('canales-contacto');
+  if (contactCard) {
+    document.querySelectorAll('a[href="#contacto"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (event) {
+        if (window.innerWidth <= 780) {
+          event.preventDefault();
+          closeMobileMenu();
+          contactCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
   }
 
