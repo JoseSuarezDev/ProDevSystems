@@ -10,6 +10,7 @@ Diseñado como sitio estático de alto rendimiento, listo para desplegarse en **
 
 ```text
 ├── index.html          # Página principal corporativa
+├── portafolio.html     # Portafolio y trayectoria profesional (empresas de la hoja de vida)
 ├── 404.html            # Página de error personalizada (detectada automáticamente por Netlify)
 ├── netlify.toml        # Configuración de despliegue, caché y cabeceras de seguridad
 ├── robots.txt          # Reglas de rastreo para buscadores

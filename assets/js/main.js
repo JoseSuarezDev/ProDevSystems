@@ -459,6 +459,112 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     Portfolio Category Filters (portafolio.html)
+     -------------------------------------------------------------------------- */
+  const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+  const caseCards = Array.from(document.querySelectorAll('.case-card'));
+
+  if (filterPills.length && caseCards.length) {
+    filterPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        const filter = pill.getAttribute('data-filter') || 'all';
+
+        filterPills.forEach(function (btn) {
+          const active = btn === pill;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        caseCards.forEach(function (card) {
+          const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+          const show = filter === 'all' || categories.indexOf(filter) !== -1;
+          card.classList.toggle('is-hidden', !show);
+          if (show) {
+            card.classList.add('is-visible');
+          }
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Portfolio Screenshot Gallery Switchers & Lightbox (portafolio.html)
+     -------------------------------------------------------------------------- */
+  const lightbox = document.getElementById('screenshotLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  function openLightbox(src, alt) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.setAttribute('src', src);
+    lightboxImg.setAttribute('alt', alt || '');
+    if (lightboxCaption) {
+      lightboxCaption.textContent = alt || '';
+    }
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.case-card__media--browser').forEach(function (mediaEl) {
+    const imgEl = mediaEl.querySelector('[data-gallery-img]');
+    const urlEl = mediaEl.querySelector('[data-gallery-url]');
+    const tabs = Array.from(mediaEl.querySelectorAll('.gallery-tab'));
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const nextSrc = tab.getAttribute('data-src');
+        const nextAlt = tab.getAttribute('data-alt') || '';
+        const nextUrl = tab.getAttribute('data-url') || '';
+
+        tabs.forEach(function (btn) {
+          const active = btn === tab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        if (urlEl && nextUrl) {
+          urlEl.textContent = nextUrl;
+        }
+
+        if (imgEl && nextSrc && imgEl.getAttribute('src') !== nextSrc) {
+          imgEl.classList.add('is-fading');
+          window.setTimeout(function () {
+            imgEl.setAttribute('src', nextSrc);
+            imgEl.setAttribute('alt', nextAlt);
+            imgEl.classList.remove('is-fading');
+          }, 140);
+        }
+      });
+    });
+
+    mediaEl.querySelectorAll('[data-open-lightbox]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        if (!imgEl) return;
+        openLightbox(imgEl.getAttribute('src'), imgEl.getAttribute('alt'));
+      });
+    });
+  });
+
+  if (lightbox) {
+    lightbox.querySelectorAll('[data-close-lightbox]').forEach(function (el) {
+      el.addEventListener('click', closeLightbox);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
+
   /* Footer Year */
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
